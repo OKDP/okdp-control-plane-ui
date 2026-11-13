@@ -7,6 +7,7 @@ import {
   invalidateApiCache,
   isSecureRoute,
   setAuthTokenProvider,
+  setUnauthorizedHandler,
 } from './http';
 
 const API_BASE = environment.apiBaseUrl;
@@ -22,6 +23,7 @@ beforeEach(() => {
 
 afterEach(() => {
   setAuthTokenProvider(null);
+  setUnauthorizedHandler(null);
   vi.unstubAllGlobals();
 });
 
@@ -202,5 +204,26 @@ describe('cachedGet error eviction', () => {
     const third = await http.get<{ fresh: boolean }>(url);
     expect(third).toEqual({ fresh: true });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('unauthorized handler', () => {
+  it('logs the user out on a 401', async () => {
+    const onUnauthorized = vi.fn();
+    setUnauthorizedHandler(onUnauthorized);
+    fetchMock.mockResolvedValueOnce(new Response('{"error":"no"}', { status: 401 }));
+
+    await expect(http.get('/api/projects')).rejects.toBeInstanceOf(HttpError);
+    expect(onUnauthorized).toHaveBeenCalledWith(401);
+  });
+
+  // The session is valid, the action is not allowed: the caller shows it.
+  it('keeps the user signed in on a 403', async () => {
+    const onUnauthorized = vi.fn();
+    setUnauthorizedHandler(onUnauthorized);
+    fetchMock.mockResolvedValueOnce(new Response('{"error":"no"}', { status: 403 }));
+
+    await expect(http.post('/api/projects', {})).rejects.toMatchObject({ status: 403 });
+    expect(onUnauthorized).not.toHaveBeenCalled();
   });
 });
