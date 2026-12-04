@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.10.0](https://github.com/OKDP/okdp-control-plane-ui/compare/v0.9.1...v0.10.0) (2026-12-04)
+
+
+### Features
+
+* **services:** support async writes, If-Match conflicts, and phases ([b4b510d](https://github.com/OKDP/okdp-control-plane-ui/commit/b4b510d2c68d0ffbec12bf8e8ba2e779dad6a9ae))
+
+
+### Bug Fixes
+
+* **security:** harden external URLs, logout cache purge, and API auth ([57deb72](https://github.com/OKDP/okdp-control-plane-ui/commit/57deb7297fdd2a0e97767449ff3ebcbc59f43750))
+* **security:** harden external URLs, logout cache purge, and API auth (1/2) ([c1db611](https://github.com/OKDP/okdp-control-plane-ui/commit/c1db61130d5d4fcf16347ddeb8dcce45a56f09ff))
+
 ## [0.9.1](https://github.com/OKDP/okdp-control-plane-ui/compare/v0.9.0...v0.9.1) (2026-10-02)
 
 
